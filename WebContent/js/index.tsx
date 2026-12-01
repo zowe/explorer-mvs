@@ -22,7 +22,10 @@ import ConnectedFullScreenEditor from './containers/pages/FullScreenEditor';
 
 const appMiddleware = applyMiddleware(thunk);
 
-const store = appMiddleware(createStore)(rootReducer, Map({}), window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__());
+const devToolsEnhancer = process.env.NODE_ENV !== 'production' && typeof window.__REDUX_DEVTOOLS_EXTENSION__ === 'function'
+    ? window.__REDUX_DEVTOOLS_EXTENSION__()
+    : undefined;
+const store = appMiddleware(createStore)(rootReducer, Map({}), devToolsEnhancer);
 
 ReactDOM.render(
     <Provider store={store}>
