@@ -59,7 +59,7 @@
         "lint": "eslint ./WebContent/js/ --ext .js,.ts,.tsx",
         "testWatch": "tsc -p tsconfig.test.json --watch & mocha --watch dist-test/tests/UnitTests --recursive",
         "test": "tsc -p tsconfig.test.json && JUNIT_REPORT_PATH=target/report.xml c8 mocha dist-test/tests/UnitTests --recursive --color --reporter mocha-jenkins-reporter",
-        "test:fvt": "tsc -p tsconfig.test.json && NODE_TLS_REJECT_UNAUTHORIZED=0 JUNIT_REPORT_PATH=target/report-fvt.xml mocha --timeout 999999 dist-test/tests/FVTTests --recursive --color --reporter mocha-jenkins-reporter",
+        "test:fvt": "tsc -p tsconfig.test.json && JUNIT_REPORT_PATH=target/report-fvt.xml mocha --timeout 999999 dist-test/tests/FVTTests --recursive --color --reporter mocha-jenkins-reporter",
         "prod": "webpack --mode production",
         "preCommit": "npm run lint && npm run test && npm run prod"
     },

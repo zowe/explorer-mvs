@@ -98,6 +98,7 @@ jobs:
           export SERVER_HOST_NAME=${CUSTOM_FVT_SERVER_HOSTNAME:-${{ env.DEFAULT_FVT_SERVER_HOSTNAME }}}
           export SERVER_HTTPS_PORT=7554
           export TEST_BROWSER=firefox
+          export NODE_EXTRA_CA_CERTS="$GITHUB_WORKSPACE/.fvt/keystore/localca.cer"
           npm run test:fvt
         # Uncomment the env part to customize test parameters
         #env:
