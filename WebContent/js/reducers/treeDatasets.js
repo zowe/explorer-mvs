@@ -33,7 +33,7 @@ function getMembersFromJSON(childData, DSName) {
 
 function updateNodeToggle(state, DSName, isToggled) {
     const dataset = Map({});
-    return dataset.set(DSName, state.get('datasets').get(DSName).set('isToggled', isToggled));
+    return dataset.set(DSName, Map({ isToggled }));
 }
 
 export default function TreeDatasets(state = INITIAL_TREE_DS_NODE_STATE, action) {
@@ -42,10 +42,9 @@ export default function TreeDatasets(state = INITIAL_TREE_DS_NODE_STATE, action)
             return state.set('isFetching', true);
         case treeDatasetsActions.RECEIVE_TREE_DS_CHILD_MEMBERS: {
             const newDatasets = getMembersFromJSON(action.childData, action.DSName);
-            return state.mergeDeep({
-                isFetching: false,
-                datasets: newDatasets,
-            });
+            // A shallow merge replaces the entry for this dataset. A deep merge would
+            // concatenate the previous and the new member arrays on every re-fetch.
+            return state.set('isFetching', false).set('datasets', state.get('datasets').merge(newDatasets));
         }
         case treeDatasetsActions.TOGGLE_TREE_DS_NODE: {
             const updatedDataset = updateNodeToggle(state, action.DSName, action.isToggled);

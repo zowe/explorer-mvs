@@ -52,6 +52,15 @@ describe('Reducer treeDatasets', () => {
         expect(treeDatasets(treeDatasetsResources.receivedTreeDatasets, action)).toEqual(treeDatasetsResources.received2TreeDatasets);
     });
 
+    it('Should handle RECEIVE_TREE_DS_CHILD_MEMBERS for a dataset that was already fetched by replacing its child data', () => {
+        const action = {
+            type: treeDatasetsActions.RECEIVE_TREE_DS_CHILD_MEMBERS,
+            childData: treeDatasetsResources.treeDatasetsChildData,
+            DSName: treeDatasetsResources.treeDatasetsDSName,
+        };
+        expect(treeDatasets(treeDatasetsResources.receivedTreeDatasets, action)).toEqual(treeDatasetsResources.receivedTreeDatasets);
+    });
+
     it('Should handle TOGGLE_TREE_DS_NODE and update the appropriate node to false', () => {
         const action = {
             type: treeDatasetsActions.TOGGLE_TREE_DS_NODE,
